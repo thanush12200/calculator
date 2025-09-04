@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f8f8f8;
+        }
+
+        .calculator {
+            text-align: center;
+        }
+
+        label {
+            font-size: 20px;
+            font-weight: bold;
+            color: teal;
+            display: inline-block;
+            width: 100px;
+            text-align: right;
+            margin-right: 10px;
+        }
+
+        input {
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            margin: 5px 0;
+        }
+
+        #num1 {
+            background-color: #ffdd7e; 
+        }
+
+        #num2 {
+            background-color: #aaf4f7; 
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 18px;
+            margin: 8px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        .add {
+            background-color: #ffbb33; 
+            color: #222;
+        }
+
+        .sub {
+            background-color: #ff4444; 
+            color: white;
+        }
+
+        .mul {
+            background-color: #e74c3c; 
+            color: white;
+        }
+
+        .div {
+            background-color: #7d5fff; 
+            color: white;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            color: darkblue;
+        }
+    </style>
+
+    <script>
+        function getValues() {
+            let number1 = parseFloat(document.getElementById('num1').value) || 0;
+            let number2 = parseFloat(document.getElementById('num2').value) || 0;
+            return { number1, number2 };
+        }
+
+        function showResult(res) {
+            document.getElementById("result").innerText = "Result: " + res;
+        }
+
+        function addition() {
+            let { number1, number2 } = getValues();
+            showResult(number1 + number2);
+        }
+
+        function subtraction() {
+            let { number1, number2 } = getValues();
+            showResult(number1 - number2);
+        }
+
+        function multiplication() {
+            let { number1, number2 } = getValues();
+            showResult(number1 * number2);
+        }
+
+        function division() {
+            let { number1, number2 } = getValues();
+            if (number2 === 0) {
+                showResult("Cannot divide by zero!");
+            } else {
+                showResult(number1 / number2);
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="calculator">
+        <div>
+            <label for="num1">Number 1:</label>
+            <input type="number" id="num1" placeholder="Enter num1">
+        </div>
+        <div>
+            <label for="num2">Number 2:</label>
+            <input type="number" id="num2" placeholder="Enter num2">
+        </div>
+        <br>
+
+        <button class="add" onclick="addition()">Addition</button>
+        <button class="sub" onclick="subtraction()">Subtraction</button>
+        <br>
+        <button class="mul" onclick="multiplication()">Multiplication</button>
+        <button class="div" onclick="division()">Division</button>
+
+        <p id="result"></p>
+    </div>
+</body>
+</html>
